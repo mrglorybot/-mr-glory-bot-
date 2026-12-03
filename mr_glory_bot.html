@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR GLORY BOT</title>
+<style>
+:root{--bg:#08090d;--panel:#12151d;--red:#ff334f;--gold:#ffc857;--muted:#aab0bd}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:radial-gradient(circle at 50% 0,#30101a 0,#08090d 48%);color:#fff;min-height:100vh}
+header{padding:22px 18px;display:flex;justify-content:center;border-bottom:1px solid #ffffff14}
+.brand{font-weight:900;letter-spacing:2px;font-size:22px}.brand span{color:var(--red)}
+main{width:min(680px,92%);margin:52px auto}
+.hero{text-align:center;margin-bottom:28px}.tag{display:inline-block;color:var(--gold);border:1px solid #ffc85766;padding:7px 13px;border-radius:30px;font-size:12px;letter-spacing:1px}
+h1{font-size:clamp(34px,8vw,58px);margin:18px 0 8px;line-height:1.1}h1 b{color:var(--red);text-shadow:0 0 25px #ff334f55}
+.sub{color:var(--muted);line-height:1.7;margin:0 auto;max-width:480px}
+.card{background:linear-gradient(145deg,#171b25,#101219);border:1px solid #ffffff18;border-radius:22px;padding:25px;box-shadow:0 20px 60px #0008}
+label{display:block;font-size:14px;color:#dce0e8;margin-bottom:10px}
+input{width:100%;background:#090b10;border:1px solid #343a49;border-radius:12px;padding:16px;color:white;font-size:17px;outline:none}
+input:focus{border-color:var(--red);box-shadow:0 0 0 3px #ff334f20}
+button{width:100%;margin-top:15px;padding:16px;border:0;border-radius:12px;background:linear-gradient(90deg,#ff334f,#ff6848);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+button:hover{filter:brightness(1.08)}button:disabled{opacity:.65;cursor:wait}
+.note{font-size:12px;color:var(--muted);line-height:1.6;margin:14px 2px 0}
+.result{display:none;margin-top:18px;background:#0a0d13;border:1px solid #ffc85755;border-radius:14px;padding:18px}
+.result h2{margin:0 0 10px;color:var(--gold);font-size:18px}.result p{margin:6px 0;color:#d7dbe4}
+.pill{display:inline-block;background:#ffc8571a;color:var(--gold);padding:5px 9px;border-radius:20px;font-size:11px;margin-bottom:10px}
+footer{text-align:center;color:#777f8e;font-size:12px;padding:30px 15px}
+</style>
+</head>
+<body>
+<header><div class="brand">MR <span>GLORY</span> BOT</div></header>
+<main>
+  <section class="hero">
+    <div class="tag">FREE FIRE COMMUNITY TOOL</div>
+    <h1>GLORY <b>CHECK</b></h1>
+    <p class="sub">তোমার Player UID লিখে Glory Checker ডেমোটি ব্যবহার করো। সহজ, দ্রুত এবং মোবাইল-ফ্রেন্ডলি ডিজাইন।</p>
+  </section>
+  <section class="card">
+    <label for="uid">তোমার Free Fire Player UID</label>
+    <input id="uid" inputmode="numeric" maxlength="20" placeholder="যেমন: 1234567890" autocomplete="off">
+    <button id="check">CHECK GLORY</button>
+    <div class="result" id="result" aria-live="polite">
+      <span class="pill">DEMO RESULT</span>
+      <h2>ডেমো রেজাল্ট</h2>
+      <p id="player"></p>
+      <p>Glory Status: <strong style="color:#ffc857">API সংযুক্ত নয়</strong></p>
+      <p class="note">এটি শুধু ডিজাইন প্রিভিউ। আসল Glory বা Player তথ্য দেখাতে অনুমোদিত ও নির্ভরযোগ্য API সংযুক্ত করতে হবে।</p>
+    </div>
+    <p class="note">সতর্কতা: এই পেজে Garena লগইন, পাসওয়ার্ড বা OTP চাওয়া হয় না। শুধু UID ব্যবহার করা হয়।</p>
+  </section>
+</main>
+<footer>MR GLORY BOT · Fan-made demo · Not affiliated with Garena</footer>
+<script>
+const uid=document.getElementById('uid'), btn=document.getElementById('check'), result=document.getElementById('result');
+btn.addEventListener('click',()=>{
+ const value=uid.value.trim();
+ if(!/^\d{5,20}$/.test(value)){alert('সঠিক Player UID লিখুন (৫–২০টি সংখ্যা)।');uid.focus();return;}
+ document.getElementById('player').textContent='Player UID: '+value;
+ result.style.display='block';
+});
+</script>
+</body>
+</html>
